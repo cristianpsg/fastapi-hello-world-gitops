@@ -10,3 +10,6 @@ ingress:
   host: fastapi.local
 nodeSelector:
   kubernetes.io/arch: arm64
+env:
+  - name: UVICORN_ROOT_PATH
+    value: /fastapi
