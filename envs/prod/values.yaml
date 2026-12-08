@@ -1,0 +1,5 @@
+replicaCount: 2
+image:
+  tag: "0.0.0" # updated by the pipeline
+ingress:
+  host: fastapi.local
