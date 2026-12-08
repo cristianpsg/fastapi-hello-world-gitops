@@ -10,8 +10,7 @@ read -rsp "Classic token with read:packages: " PACKAGES_TOKEN; echo
 read -rsp "Fine-grained token, Contents read-only on the GitOps repo: " GIT_TOKEN; echo
 
 # Image pull secret in each environment namespace
-for env in dev prod; do
-  ns=fastapi-$env
+for ns in development production; do
   kubectl create namespace "$ns" --dry-run=client -o yaml | kubectl apply -f -
   kubectl -n "$ns" create secret docker-registry ghcr-pull \
     --docker-server=ghcr.io --docker-username="$OWNER" --docker-password="$PACKAGES_TOKEN" \

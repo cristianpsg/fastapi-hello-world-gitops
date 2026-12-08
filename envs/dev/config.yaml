@@ -1,3 +1,4 @@
 env: dev
+namespace: development
 # Version of the generic-service chart. Change it by PR to upgrade.
 chartVersion: "0.1.0"
