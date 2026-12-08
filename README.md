@@ -7,7 +7,7 @@ Desired state for [fastapi-hello-world](https://github.com/cristianpsg/fastapi-h
 | dev | `fastapi-dev` | `fastapi-dev.local` | pull request builds |
 | prod | `fastapi-prod` | `fastapi.local` | releases |
 
-- `envs/<env>/config.yaml`: chart version (set by the pipeline)
+- `envs/<env>/config.yaml`: [generic-service](https://github.com/cristianpsg/helm-charts) chart version (changed by PR; try dev first)
 - `envs/<env>/values.yaml`: Helm values (`image.tag` is set by the pipeline)
 
 ## One-time setup
@@ -16,7 +16,7 @@ Desired state for [fastapi-hello-world](https://github.com/cristianpsg/fastapi-h
 ./argocd/bootstrap.sh
 ```
 
-Needs Argo CD 2.6 or later in the `argocd` namespace. An environment shows a sync error until its first deploy replaces `0.0.0`.
+Needs Argo CD 2.6 or later in the `argocd` namespace. Prod shows an error until the first release replaces its `0.0.0` image tag.
 
 ## Rollback
 

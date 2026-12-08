@@ -1,5 +1,12 @@
 replicaCount: 1
 image:
+  repository: ghcr.io/cristianpsg/fastapi-hello-world
   tag: "0.0.1-pr.1.gc7230ee" # updated by the pipeline
+imagePullSecrets:
+  - name: ghcr-pull
+containerPort: 8000
 ingress:
+  enabled: true
   host: fastapi-dev.local
+nodeSelector:
+  kubernetes.io/arch: arm64

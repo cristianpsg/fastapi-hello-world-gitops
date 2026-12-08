@@ -19,7 +19,7 @@ spec:
       project: default
       sources:
         - repoURL: ghcr.io/cristianpsg/charts
-          chart: fastapi-hello-world
+          chart: generic-service
           targetRevision: "{{ .chartVersion }}"
           helm:
             releaseName: fastapi-hello-world
