@@ -4,8 +4,8 @@ Desired state for [fastapi-hello-world](https://github.com/cristianpsg/fastapi-h
 
 | Environment | Namespace | Host | Updated by |
 | --- | --- | --- | --- |
-| dev | `fastapi-dev` | `fastapi-dev.local` | pull request builds |
-| prod | `fastapi-prod` | `fastapi.local` | releases |
+| dev | `development` | `fastapi-dev.local` | pull request builds |
+| prod | `production` | `fastapi.local` | releases |
 
 - `envs/<env>/config.yaml`: [generic-service](https://github.com/cristianpsg/helm-charts) chart version (changed by PR; try dev first)
 - `envs/<env>/values.yaml`: Helm values (`image.tag` is set by the pipeline)
