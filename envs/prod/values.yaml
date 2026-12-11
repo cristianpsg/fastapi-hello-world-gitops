@@ -7,9 +7,6 @@ imagePullSecrets:
 containerPort: 8000
 ingress:
   enabled: true
-  host: fastapi.local
+  host: fastapi.enubilo.opik.net
 nodeSelector:
   kubernetes.io/arch: arm64
-env:
-  - name: UVICORN_ROOT_PATH
-    value: /fastapi
