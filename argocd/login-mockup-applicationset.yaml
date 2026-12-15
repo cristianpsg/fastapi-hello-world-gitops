@@ -1,0 +1,39 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: login-mockup
+  namespace: argocd
+spec:
+  goTemplate: true
+  goTemplateOptions: ["missingkey=error"]
+  generators:
+    - git:
+        repoURL: https://github.com/cristianpsg/fastapi-hello-world-gitops.git
+        revision: main
+        files:
+          - path: login-mockup/envs/*/config.yaml
+  template:
+    metadata:
+      name: "login-mockup-{{ .env }}"
+    spec:
+      project: default
+      sources:
+        - repoURL: ghcr.io/cristianpsg/charts
+          chart: generic-service
+          targetRevision: "{{ .chartVersion }}"
+          helm:
+            releaseName: login-mockup
+            valueFiles:
+              - "$values/login-mockup/envs/{{ .env }}/values.yaml"
+        - repoURL: https://github.com/cristianpsg/fastapi-hello-world-gitops.git
+          targetRevision: main
+          ref: values
+      destination:
+        server: https://kubernetes.default.svc
+        namespace: "{{ .namespace }}"
+      syncPolicy:
+        automated:
+          prune: true
+          selfHeal: true
+        syncOptions:
+          - CreateNamespace=true

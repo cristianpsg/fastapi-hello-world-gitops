@@ -1,0 +1,35 @@
+replicaCount: 1
+image:
+  repository: ghcr.io/cristianpsg/login-mockup
+  tag: "0.0.0" # updated by the pipeline
+imagePullSecrets:
+  - name: ghcr-pull
+containerPort: 8080
+ingress:
+  enabled: true
+  host: login.enubilo.opik.net
+env:
+  - name: OIDC_ISSUER
+    value: https://authentik.enubilo.opik.net/application/o/fastapi/
+  - name: OIDC_CLIENT_ID
+    value: fastapi
+  - name: API_URL
+    value: https://fastapi-dev.enubilo.opik.net
+readinessProbe:
+  httpGet:
+    path: /healthz
+    port: http
+livenessProbe:
+  httpGet:
+    path: /healthz
+    port: http
+  initialDelaySeconds: 10
+# The chart runs with a read-only root file system; nginx and the runtime config need /tmp
+volumes:
+  - name: tmp
+    emptyDir: {}
+volumeMounts:
+  - name: tmp
+    mountPath: /tmp
+nodeSelector:
+  kubernetes.io/arch: arm64
