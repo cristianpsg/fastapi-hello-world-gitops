@@ -48,4 +48,4 @@ stringData:
   password: $GIT_TOKEN
 YAML
 
-kubectl apply -f "$(dirname "$0")/applicationset.yaml"
+kubectl apply -f "$(dirname "$0")/applicationset.yaml" -f "$(dirname "$0")/login-mockup-applicationset.yaml"
