@@ -10,3 +10,12 @@ ingress:
   host: fastapi-dev.enubilo.opik.net
 nodeSelector:
   kubernetes.io/arch: arm64
+# Bearer token verification (tokens are issued by authentik)
+env:
+  - name: AUTHENTIK_ISSUER
+    value: https://authentik.enubilo.opik.net/application/o/fastapi/
+  - name: AUTHENTIK_CLIENT_ID
+    value: fastapi
+  # The login-mockup page calls the API from the browser
+  - name: CORS_ORIGINS
+    value: https://login.enubilo.opik.net
