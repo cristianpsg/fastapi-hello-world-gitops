@@ -1,7 +1,7 @@
 replicaCount: 1
 image:
   repository: ghcr.io/cristianpsg/login-mockup
-  tag: "0.0.0" # updated by the pipeline
+  tag: "0.1.1-pr.2.gb9d2d61" # updated by the pipeline
 imagePullSecrets:
   - name: ghcr-pull
 containerPort: 8080
